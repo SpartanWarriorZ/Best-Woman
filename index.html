@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ein liebevolles Geburtstagsgeschenk für Klaudia" />
+    <title>Wszystkiego najlepszego, Kochanie ♥ Klaudia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- Animierter Verlaufs-Hintergrund + schwebende Herzen -->
+    <div class="bg-gradient" aria-hidden="true"></div>
+    <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+    <!-- Intro-„Deckel": scroll-gesteuert, schiebt sich am Ende nach oben weg -->
+    <div class="intro" id="intro">
+        <div class="intro-stage" id="introStage">
+            <div class="intro-inner">
+                <p class="intro-greeting">Kochanie</p>
+                <div class="intro-heart">♥</div>
+
+                <div class="intro-lines" id="introLines">
+                    <p class="intro-line" data-step="1">Heute ist dein besonderer Tag.</p>
+                    <p class="intro-line" data-step="2">Alles Gute zum Geburtstag.</p>
+                    <p class="intro-line" data-step="3">Ich habe etwas für dich vorbereitet&hellip;</p>
+                </div>
+
+                <div class="intro-cue" id="introCue">
+                    <span class="intro-cue-text">scroll</span>
+                    <span class="intro-cue-arrow"></span>
+                </div>
+            </div>
+            <div class="intro-progress" aria-hidden="true"><span id="introBar"></span></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="nav" id="nav">
+        <a href="#hero" class="nav-logo">K<span>♥</span></a>
+        <nav class="nav-links" id="navLinks">
+            <a href="#hero">Start</a>
+            <a href="#worte">Worte</a>
+            <a href="#galerie">Galerie</a>
+            <a href="#gruende">Gründe</a>
+            <a href="#wunsch">Wunsch</a>
+        </nav>
+        <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-inner" data-stagger="0.13" data-stagger-base="0.15">
+            <p class="hero-eyebrow reveal blur-in">Dla mojej najpiękniejszej dziewczyny</p>
+            <h1 class="hero-title">
+                <span class="line reveal from-down">Wszystkiego</span>
+                <span class="line script reveal from-down">najlepszego,</span>
+                <span class="line reveal from-down">Kochanie <em>Klaudia</em></span>
+            </h1>
+            <p class="hero-sub reveal blur-in">
+                Heute drehst du eine weitere Runde um die Sonne &mdash; und ich bin
+                so dankbar, dass ich an deiner Seite sein darf. 🎂
+            </p>
+            <div class="hero-actions reveal pop">
+                <a href="#worte" class="btn btn-primary">Meine Worte für dich</a>
+                <a href="#galerie" class="btn btn-ghost">Unsere Momente</a>
+            </div>
+        </div>
+
+        <!-- Bewegende Bild-Karussell-Header -->
+        <div class="hero-carousel reveal zoom-in" id="carousel" style="--reveal-delay: 0.35s">
+            <div class="carousel-track" id="carouselTrack">
+                <figure class="slide" data-photo="1">
+                    <img src="bilder/klaudia-1.jpeg" alt="Klaudia – Erinnerung 1" loading="lazy" />
+                </figure>
+                <figure class="slide" data-photo="2">
+                    <img src="bilder/klaudia-2.jpeg" alt="Klaudia – Erinnerung 2" loading="lazy" />
+                </figure>
+                <figure class="slide" data-photo="3">
+                    <img src="bilder/klaudia-3.jpeg" alt="Klaudia – Erinnerung 3" loading="lazy" />
+                </figure>
+                <figure class="slide" data-photo="4">
+                    <img src="bilder/klaudia-4.jpeg" alt="Klaudia – Erinnerung 4" loading="lazy" />
+                </figure>
+                <figure class="slide" data-photo="5">
+                    <img src="bilder/klaudia-5.jpeg" alt="Klaudia – Erinnerung 5" loading="lazy" />
+                </figure>
+                <figure class="slide" data-photo="6">
+                    <img src="bilder/klaudia-6.jpeg" alt="Klaudia – Erinnerung 6" loading="lazy" />
+                </figure>
+            </div>
+            <button class="carousel-btn prev" id="prevBtn" aria-label="Vorheriges Bild">‹</button>
+            <button class="carousel-btn next" id="nextBtn" aria-label="Nächstes Bild">›</button>
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+
+        <a href="#worte" class="scroll-cue" aria-label="Nach unten scrollen">
+            <span></span>
+        </a>
+    </section>
+
+    <!-- WORTE -->
+    <section class="section worte" id="worte">
+        <div class="section-head reveal blur-in">
+            <p class="kicker">Słowa prosto z serca</p>
+            <h2>Worte nur für dich</h2>
+            <p class="section-lead">
+                Kleine Botschaften, die ich dir an deinem besonderen Tag mitgeben möchte.
+            </p>
+        </div>
+
+        <div class="cards" data-stagger="0.15">
+            <article class="card reveal pop">
+                <div class="card-icon">💖</div>
+                <h3>Du bist mein Glück</h3>
+                <p>Mit dir fühlt sich jeder gewöhnliche Tag wie ein kleines Fest an. Danke, dass es dich gibt, Kochanie.</p>
+            </article>
+            <article class="card reveal pop">
+                <div class="card-icon">🌹</div>
+                <h3>Deine Stärke</h3>
+                <p>Wie du durchs Leben gehst &mdash; mutig, warmherzig und voller Liebe &mdash; inspiriert mich jeden einzelnen Tag.</p>
+            </article>
+            <article class="card reveal pop">
+                <div class="card-icon">✨</div>
+                <h3>Unsere Zukunft</h3>
+                <p>Ich freue mich auf all die Abenteuer, Lacher und ruhigen Momente, die noch vor uns liegen.</p>
+            </article>
+        </div>
+
+        <!-- Liebevolles Zitat / großer Schriftzug -->
+        <blockquote class="quote reveal zoom-in">
+            <span class="quote-mark">„</span>
+            Kocham Cię bardziej, niż słowa potrafią wyrazić.
+            <cite>&mdash; Ich liebe dich mehr, als Worte sagen können.</cite>
+        </blockquote>
+    </section>
+
+    <!-- GALERIE -->
+    <section class="section galerie" id="galerie">
+        <div class="section-head reveal blur-in">
+            <p class="kicker">Nasze wspomnienia</p>
+            <h2>Unsere schönsten Momente</h2>
+            <p class="section-lead">
+                Tippe auf einen Platzhalter &mdash; hier kommen später unsere Lieblingsfotos hinein.
+            </p>
+        </div>
+
+        <div class="gallery" id="gallery" data-stagger="0.1">
+            <div class="gallery-item tall reveal zoom-in"><img src="bilder/klaudia-1.jpeg" alt="Gemeinsamer Moment 1" loading="lazy" /></div>
+            <div class="gallery-item reveal zoom-in"><img src="bilder/klaudia-2.jpeg" alt="Gemeinsamer Moment 2" loading="lazy" /></div>
+            <div class="gallery-item reveal zoom-in"><img src="bilder/klaudia-3.jpeg" alt="Gemeinsamer Moment 3" loading="lazy" /></div>
+            <div class="gallery-item wide reveal zoom-in"><img src="bilder/klaudia-4.jpeg" alt="Gemeinsamer Moment 4" loading="lazy" /></div>
+            <div class="gallery-item reveal zoom-in"><img src="bilder/klaudia-5.jpeg" alt="Gemeinsamer Moment 5" loading="lazy" /></div>
+            <div class="gallery-item tall reveal zoom-in"><img src="bilder/klaudia-6.jpeg" alt="Gemeinsamer Moment 6" loading="lazy" /></div>
+        </div>
+    </section>
+
+    <!-- GRÜNDE -->
+    <section class="section gruende" id="gruende">
+        <div class="section-head reveal blur-in">
+            <p class="kicker">Powody</p>
+            <h2>Gründe, warum ich dich liebe</h2>
+        </div>
+
+        <ol class="reasons" id="reasons" data-stagger="0.1">
+            <li class="reason reveal from-left"><span class="num">01</span><p>Dein Lächeln, das jeden Raum heller macht.</p></li>
+            <li class="reason reveal from-left"><span class="num">02</span><p>Wie du dich um die Menschen kümmerst, die dir wichtig sind.</p></li>
+            <li class="reason reveal from-left"><span class="num">03</span><p>Deine Lieblingsworte auf Polnisch, die mich immer schmunzeln lassen.</p></li>
+            <li class="reason reveal from-left"><span class="num">04</span><p>Dass ich mit dir einfach ich selbst sein kann.</p></li>
+            <li class="reason reveal from-left"><span class="num">05</span><p>Und unendlich viele Gründe mehr, die hier keinen Platz finden. 💕</p></li>
+        </ol>
+    </section>
+
+    <!-- WUNSCH -->
+    <section class="section wunsch" id="wunsch">
+        <div class="wish-card reveal zoom-in">
+            <div class="candle"><span class="flame"></span></div>
+            <h2>Mein Wunsch für dich</h2>
+            <p>
+                Möge dein neues Lebensjahr so wundervoll werden wie du selbst &mdash;
+                voller Lachen, Liebe und Träume, die wahr werden.
+            </p>
+            <p class="wish-sign">Sto lat, Kochanie! 🥂</p>
+            <button class="btn btn-primary" id="surpriseBtn">Drück mich für eine Überraschung ♥</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Mit ❤️ gemacht, nur für <strong>Klaudia</strong></p>
+        <p class="footer-small">Kocham Cię &middot; Ich liebe dich</p>
+    </footer>
+
+    <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
