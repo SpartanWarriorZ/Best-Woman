@@ -246,6 +246,114 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    /* ---------- Video-Botschaft: Zoom-Lightbox mit Ton ---------- */
+    const playTrigger = document.getElementById("playTrigger");
+    const lightbox = document.getElementById("videoLightbox");
+    const video = document.getElementById("botschaftVideo");
+    const videoClose = document.getElementById("videoClose");
+    const botschaft = document.getElementById("botschaft");
+
+    // Solange das Video noch nicht einmal gestartet wurde, ist das
+    // Weiterscrollen nach unten gesperrt – man wird sanft zurückgezogen.
+    let videoUnlocked = false;
+    let pullingBack = false;
+    let nudgeTimer = null;
+
+    const nudgeButton = () => {
+        if (!playTrigger || playTrigger.classList.contains("nudge")) return;
+        playTrigger.classList.add("nudge");
+        clearTimeout(nudgeTimer);
+        nudgeTimer = setTimeout(() => playTrigger.classList.remove("nudge"), 600);
+    };
+
+    const getLockY = () => {
+        const anchor = playTrigger || botschaft;
+        if (!anchor) return Infinity;
+        const cur = lenis ? lenis.scroll : window.scrollY;
+        const absTop = anchor.getBoundingClientRect().top + cur;
+        // Stopp so, dass der Button etwa mittig im Bild sitzt und gut sichtbar ist
+        return Math.max(0, absTop - window.innerHeight * 0.55);
+    };
+
+    const enforceLock = () => {
+        if (videoUnlocked || !botschaft) return;
+        const max = getLockY();
+        const cur = lenis ? lenis.scroll : window.scrollY;
+        if (cur > max + 2) {
+            if (lenis) {
+                if (!pullingBack) {
+                    pullingBack = true;
+                    lenis.scrollTo(max, {
+                        duration: 0.45,
+                        lock: true,
+                        onComplete: () => { pullingBack = false; },
+                    });
+                }
+            } else {
+                window.scrollTo(0, max);
+            }
+            nudgeButton();
+        }
+    };
+
+    if (lenis) lenis.on("scroll", enforceLock);
+    else window.addEventListener("scroll", enforceLock, { passive: true });
+
+    // Gibt den letzten Bereich frei und hebt die Scroll-Sperre auf –
+    // erst nachdem das Video gelaufen (bzw. geschlossen) wurde.
+    const revealEnding = () => {
+        if (videoUnlocked) return;
+        videoUnlocked = true;
+        document.querySelectorAll(".gated").forEach((el) => el.classList.remove("gated"));
+        if (lenis && typeof lenis.resize === "function") lenis.resize();
+    };
+
+    const openVideo = () => {
+        if (!lightbox || !video) return;
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+        // Scrollen sperren, solange das Video läuft
+        if (lenis) lenis.stop();
+        document.body.style.overflow = "hidden";
+        // Ton sofort an (der Klick zählt als Nutzergeste → erlaubt)
+        video.currentTime = 0;
+        video.muted = false;
+        video.volume = 1;
+        const playPromise = video.play();
+        if (playPromise && playPromise.catch) {
+            // Falls der Browser Ton blockt: notfalls stumm starten
+            playPromise.catch(() => {
+                video.muted = true;
+                video.play().catch(() => {});
+            });
+        }
+        // kleiner festlicher Konfetti-Gruß
+        if (!prefersReduced) launchConfetti();
+    };
+
+    const closeVideo = () => {
+        if (!lightbox) return;
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+        if (video) video.pause();
+        if (lenis) lenis.start();
+        document.body.style.overflow = "";
+        // Jetzt den letzten Bereich freigeben (Video wurde gesehen)
+        revealEnding();
+    };
+
+    if (playTrigger) playTrigger.addEventListener("click", openVideo);
+    if (videoClose) videoClose.addEventListener("click", closeVideo);
+    if (lightbox) {
+        lightbox.addEventListener("click", (e) => {
+            if (e.target === lightbox) closeVideo();
+        });
+    }
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox && lightbox.classList.contains("open")) closeVideo();
+    });
+    if (video) video.addEventListener("ended", closeVideo);
+
     /* ---------- Sanfter Parallax fürs Hero-Karussell ---------- */
     const carousel = document.getElementById("carousel");
     if (carousel && window.matchMedia("(min-width: 901px)").matches && !prefersReduced) {

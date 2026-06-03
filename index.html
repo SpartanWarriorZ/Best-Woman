@@ -45,6 +45,7 @@
             <a href="#worte">Worte</a>
             <a href="#galerie">Galerie</a>
             <a href="#gruende">Gründe</a>
+            <a href="#botschaft">Botschaft</a>
             <a href="#wunsch">Wunsch</a>
         </nav>
         <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
@@ -59,7 +60,7 @@
             <h1 class="hero-title">
                 <span class="line reveal from-down">Wszystkiego</span>
                 <span class="line script reveal from-down">najlepszego,</span>
-                <span class="line reveal from-down">Kochanie <em>Klaudia</em></span>
+                <span class="line reveal from-down">Kochanie <em>moje</em></span>
             </h1>
             <p class="hero-sub reveal blur-in">
                 Heute drehst du eine weitere Runde um die Sonne &mdash; und ich bin
@@ -175,8 +176,21 @@
         </ol>
     </section>
 
-    <!-- WUNSCH -->
-    <section class="section wunsch" id="wunsch">
+    <!-- BOTSCHAFT / VIDEO -->
+    <section class="section botschaft" id="botschaft">
+        <div class="botschaft-inner reveal zoom-in">
+            <p class="kicker">Mam coś dla Ciebie</p>
+            <h2 class="botschaft-title">Weißt du, was ich dir sagen möchte?</h2>
+            <p class="section-lead">Ein kleiner Moment, nur für dich &mdash; trau dich. 💕</p>
+            <button class="btn btn-primary play-trigger" id="playTrigger">
+                <span class="play-ic" aria-hidden="true">►</span>
+                Klicke hier und sieh, was passiert
+            </button>
+        </div>
+    </section>
+
+    <!-- WUNSCH (erscheint erst nach dem Video) -->
+    <section class="section wunsch gated" id="wunsch">
         <div class="wish-card reveal zoom-in">
             <div class="candle"><span class="flame"></span></div>
             <h2>Mein Wunsch für dich</h2>
@@ -189,10 +203,21 @@
         </div>
     </section>
 
-    <footer class="footer">
+    <footer class="footer gated">
         <p>Mit ❤️ gemacht, nur für <strong>Klaudia</strong></p>
         <p class="footer-small">Kocham Cię &middot; Ich liebe dich</p>
     </footer>
+
+    <!-- Video-Lightbox: zoomt beim Öffnen herein -->
+    <div class="video-lightbox" id="videoLightbox" aria-hidden="true">
+        <button class="video-close" id="videoClose" aria-label="Schließen">&times;</button>
+        <div class="video-frame">
+            <video id="botschaftVideo" playsinline preload="metadata">
+                <source src="videos/botschaft.mp4" type="video/mp4" />
+                Dein Browser kann dieses Video leider nicht abspielen.
+            </video>
+        </div>
+    </div>
 
     <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
     <script src="script.js"></script>
