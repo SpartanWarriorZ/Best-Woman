@@ -9,6 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <!-- Calendly badge widget -->
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
 </head>
 <body>
     <!-- Animierter Verlaufs-Hintergrund + schwebende Herzen -->
@@ -48,9 +50,16 @@
             <a href="#botschaft">Botschaft</a>
             <a href="#wunsch">Wunsch</a>
         </nav>
-        <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
-            <span></span><span></span><span></span>
-        </button>
+        <div class="nav-right">
+            <a class="nav-call" href="tel:+4917682324259" aria-label="Ruf mich an">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.24 1.02l-2.2 2.2z"/>
+                </svg>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </header>
 
     <!-- HERO -->
@@ -76,22 +85,22 @@
         <div class="hero-carousel reveal zoom-in" id="carousel" style="--reveal-delay: 0.35s">
             <div class="carousel-track" id="carouselTrack">
                 <figure class="slide" data-photo="1">
-                    <img src="bilder/klaudia-1.jpeg" alt="Klaudia – Erinnerung 1" loading="lazy" />
+                    <img src="bilder/klaudia-1.webp" alt="Klaudia – Erinnerung 1" loading="lazy" />
                 </figure>
                 <figure class="slide" data-photo="2">
-                    <img src="bilder/klaudia-2.jpeg" alt="Klaudia – Erinnerung 2" loading="lazy" />
+                    <img src="bilder/klaudia-2.webp" alt="Klaudia – Erinnerung 2" loading="lazy" />
                 </figure>
                 <figure class="slide" data-photo="3">
-                    <img src="bilder/klaudia-3.jpeg" alt="Klaudia – Erinnerung 3" loading="lazy" />
+                    <img src="bilder/klaudia-3.webp" alt="Klaudia – Erinnerung 3" loading="lazy" />
                 </figure>
                 <figure class="slide" data-photo="4">
-                    <img src="bilder/klaudia-4.jpeg" alt="Klaudia – Erinnerung 4" loading="lazy" />
+                    <img src="bilder/klaudia-4.webp" alt="Klaudia – Erinnerung 4" loading="lazy" />
                 </figure>
                 <figure class="slide" data-photo="5">
-                    <img src="bilder/klaudia-5.jpeg" alt="Klaudia – Erinnerung 5" loading="lazy" />
+                    <img src="bilder/klaudia-5.webp" alt="Klaudia – Erinnerung 5" loading="lazy" />
                 </figure>
                 <figure class="slide" data-photo="6">
-                    <img src="bilder/klaudia-6.jpeg" alt="Klaudia – Erinnerung 6" loading="lazy" />
+                    <img src="bilder/klaudia-6.webp" alt="Klaudia – Erinnerung 6" loading="lazy" />
                 </figure>
             </div>
             <button class="carousel-btn prev" id="prevBtn" aria-label="Vorheriges Bild">‹</button>
@@ -136,7 +145,7 @@
         <blockquote class="quote reveal zoom-in">
             <span class="quote-mark">„</span>
             Kocham Cię bardziej, niż słowa potrafią wyrazić.
-            <cite>&mdash; Ich liebe dich mehr, als Worte sagen können.</cite>
+            <cite>&mdash; Ich liebe dich mehr, als Worte sagen können. TAK TAK</cite>
         </blockquote>
     </section>
 
@@ -151,12 +160,12 @@
         </div>
 
         <div class="gallery" id="gallery" data-stagger="0.1">
-            <div class="gallery-item tall reveal zoom-in"><img src="bilder/klaudia-1.jpeg" alt="Gemeinsamer Moment 1" loading="lazy" /></div>
-            <div class="gallery-item reveal zoom-in"><img src="bilder/klaudia-2.jpeg" alt="Gemeinsamer Moment 2" loading="lazy" /></div>
-            <div class="gallery-item reveal zoom-in"><img src="bilder/klaudia-3.jpeg" alt="Gemeinsamer Moment 3" loading="lazy" /></div>
-            <div class="gallery-item wide reveal zoom-in"><img src="bilder/klaudia-4.jpeg" alt="Gemeinsamer Moment 4" loading="lazy" /></div>
-            <div class="gallery-item reveal zoom-in"><img src="bilder/klaudia-5.jpeg" alt="Gemeinsamer Moment 5" loading="lazy" /></div>
-            <div class="gallery-item tall reveal zoom-in"><img src="bilder/klaudia-6.jpeg" alt="Gemeinsamer Moment 6" loading="lazy" /></div>
+            <div class="gallery-item tall reveal zoom-in"><img src="bilder/klaudia-1.webp" alt="Gemeinsamer Moment 1" loading="lazy" /></div>
+            <div class="gallery-item reveal zoom-in"><img src="bilder/klaudia-2.webp" alt="Gemeinsamer Moment 2" loading="lazy" /></div>
+            <div class="gallery-item reveal zoom-in"><img src="bilder/klaudia-3.webp" alt="Gemeinsamer Moment 3" loading="lazy" /></div>
+            <div class="gallery-item wide reveal zoom-in"><img src="bilder/klaudia-4.webp" alt="Gemeinsamer Moment 4" loading="lazy" /></div>
+            <div class="gallery-item reveal zoom-in"><img src="bilder/klaudia-5.webp" alt="Gemeinsamer Moment 5" loading="lazy" /></div>
+            <div class="gallery-item tall reveal zoom-in"><img src="bilder/klaudia-6.webp" alt="Gemeinsamer Moment 6" loading="lazy" /></div>
         </div>
     </section>
 
@@ -167,13 +176,97 @@
             <h2>Gründe, warum ich dich liebe</h2>
         </div>
 
+        <p class="reasons-hint reveal">Tippe auf die Karten und dreh sie um &hearts;</p>
         <ol class="reasons" id="reasons" data-stagger="0.1">
-            <li class="reason reveal from-left"><span class="num">01</span><p>Dein Lächeln, das jeden Raum heller macht.</p></li>
-            <li class="reason reveal from-left"><span class="num">02</span><p>Wie du dich um die Menschen kümmerst, die dir wichtig sind.</p></li>
-            <li class="reason reveal from-left"><span class="num">03</span><p>Deine Lieblingsworte auf Polnisch, die mich immer schmunzeln lassen.</p></li>
-            <li class="reason reveal from-left"><span class="num">04</span><p>Dass ich mit dir einfach ich selbst sein kann.</p></li>
-            <li class="reason reveal from-left"><span class="num">05</span><p>Und unendlich viele Gründe mehr, die hier keinen Platz finden. 💕</p></li>
+            <li class="reason-card reveal from-left">
+                <div class="reason-inner" tabindex="0" role="button" aria-pressed="false" aria-label="Grund 1 aufdecken">
+                    <div class="reason-face reason-front">
+                        <span class="num">01</span>
+                        <span class="reason-hint-ic">♥</span>
+                        <span class="reason-flip-text">Umdrehen</span>
+                    </div>
+                    <div class="reason-face reason-back">
+                        <span class="num">01</span>
+                        <p>Dein Lächeln, das jeden Raum heller macht.</p>
+                    </div>
+                </div>
+            </li>
+            <li class="reason-card reveal from-left">
+                <div class="reason-inner" tabindex="0" role="button" aria-pressed="false" aria-label="Grund 2 aufdecken">
+                    <div class="reason-face reason-front">
+                        <span class="num">02</span>
+                        <span class="reason-hint-ic">♥</span>
+                        <span class="reason-flip-text">Umdrehen</span>
+                    </div>
+                    <div class="reason-face reason-back">
+                        <span class="num">02</span>
+                        <p>Wie du gesund lebst und mich zu einem gesünderen Menschen machst.</p>
+                    </div>
+                </div>
+            </li>
+            <li class="reason-card reveal from-left">
+                <div class="reason-inner" tabindex="0" role="button" aria-pressed="false" aria-label="Grund 3 aufdecken">
+                    <div class="reason-face reason-front">
+                        <span class="num">03</span>
+                        <span class="reason-hint-ic">♥</span>
+                        <span class="reason-flip-text">Umdrehen</span>
+                    </div>
+                    <div class="reason-face reason-back">
+                        <span class="num">03</span>
+                        <p>Deine Lieblingsworte auf Polnisch, die mich immer schmunzeln lassen. JAPITOLE</p>
+                    </div>
+                </div>
+            </li>
+            <li class="reason-card reveal from-left">
+                <div class="reason-inner" tabindex="0" role="button" aria-pressed="false" aria-label="Grund 4 aufdecken">
+                    <div class="reason-face reason-front">
+                        <span class="num">04</span>
+                        <span class="reason-hint-ic">♥</span>
+                        <span class="reason-flip-text">Umdrehen</span>
+                    </div>
+                    <div class="reason-face reason-back">
+                        <span class="num">04</span>
+                        <p>Dass ich mit dir einfach ich selbst (Behindert) sein kann.</p>
+                    </div>
+                </div>
+            </li>
+            <li class="reason-card reveal from-left">
+                <div class="reason-inner" tabindex="0" role="button" aria-pressed="false" aria-label="Grund 5 aufdecken">
+                    <div class="reason-face reason-front">
+                        <span class="num">05</span>
+                        <span class="reason-hint-ic">♥</span>
+                        <span class="reason-flip-text">Umdrehen</span>
+                    </div>
+                    <div class="reason-face reason-back">
+                        <span class="num">05</span>
+                        <p>Und unendlich viele Gründe mehr, die hier keinen Platz finden. 💕</p>
+                    </div>
+                </div>
+            </li>
         </ol>
+    </section>
+
+    <!-- LIEBES-SKALA -->
+    <section class="section skala" id="skala">
+        <div class="section-head reveal blur-in">
+            <p class="kicker">Mały test &hearts;</p>
+            <h2>Wie sehr liebst du mich?</h2>
+            <p class="section-lead">Zieh den Regler hoch und bestätige &mdash; mal sehen, ob das reicht. 😏</p>
+        </div>
+
+        <div class="scale-card reveal zoom-in">
+            <div class="scale-value" id="scaleValue">5</div>
+            <div class="scale-track-wrap">
+                <input class="scale-range" id="scaleRange" type="range" min="1" max="10" step="1" value="5"
+                    aria-label="Liebes-Skala von 1 bis 10" />
+            </div>
+            <div class="scale-ticks" aria-hidden="true">
+                <span>1</span>
+                <span>10</span>
+            </div>
+            <button class="btn btn-primary" id="scaleConfirm" type="button">Bestätigen ♥</button>
+            <p class="scale-result" id="scaleResult" aria-live="polite"></p>
+        </div>
     </section>
 
     <!-- BOTSCHAFT / VIDEO -->
@@ -219,7 +312,33 @@
         </div>
     </div>
 
+    <!-- Galerie-Lightbox / Diashow -->
+    <div class="video-lightbox gallery-lightbox" id="galleryLightbox" aria-hidden="true">
+        <button class="video-close" id="galleryClose" aria-label="Schließen">&times;</button>
+        <button class="gallery-nav prev" id="galleryPrev" aria-label="Vorheriges Bild">&lsaquo;</button>
+        <figure class="gallery-stage">
+            <img id="galleryImg" src="" alt="" />
+            <figcaption class="gallery-counter" id="galleryCounter"></figcaption>
+        </figure>
+        <button class="gallery-nav next" id="galleryNext" aria-label="Nächstes Bild">&rsaquo;</button>
+    </div>
+
+    <!-- Schwebender Button + Calendly-Lightbox -->
+    <button class="call-badge" id="callBadge" type="button">
+        <span class="call-badge-ic" aria-hidden="true">📅</span>
+        Buche ein Date
+    </button>
+    <div class="video-lightbox calendly-lightbox" id="calendlyLightbox" aria-hidden="true">
+        <button class="video-close" id="calendlyClose" aria-label="Schließen">&times;</button>
+        <div class="video-frame calendly-frame">
+            <div class="calendly-inline" id="calendlyInline"></div>
+        </div>
+    </div>
+
     <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
     <script src="script.js"></script>
+
+    <!-- Calendly library (für die Inline-Einbettung in der Lightbox) -->
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 </body>
 </html>

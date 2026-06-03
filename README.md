@@ -20,8 +20,8 @@ Für die beste Erfahrung (z. B. Schriften & Animationen) einfach modernen Browse
 
 ## Fotos
 
-Deine 6 Fotos liegen bereits im Ordner `bilder/` (umbenannt zu `klaudia-1.jpeg`
-bis `klaudia-6.jpeg`) und sind schon in die Seite eingebaut:
+Deine 6 Fotos liegen bereits im Ordner `bilder/` (umbenannt zu `klaudia-1.webp`
+bis `klaudia-6.webp`) und sind schon in die Seite eingebaut:
 
 - **Header-Karussell**: alle 6 Bilder laufen automatisch durch
 - **Galerie**: alle 6 Bilder im Mosaik-Layout
@@ -34,12 +34,12 @@ Lege neue Fotos einfach in den Ordner `bilder/` und passe in `index.html` den
 ```html
 <!-- Im Karussell -->
 <figure class="slide" data-photo="1">
-    <img src="bilder/klaudia-1.jpeg" alt="Klaudia – Erinnerung 1" loading="lazy" />
+    <img src="bilder/klaudia-1.webp" alt="Klaudia – Erinnerung 1" loading="lazy" />
 </figure>
 
 <!-- In der Galerie -->
 <div class="gallery-item tall reveal zoom-in">
-    <img src="bilder/klaudia-1.jpeg" alt="Gemeinsamer Moment 1" loading="lazy" />
+    <img src="bilder/klaudia-1.webp" alt="Gemeinsamer Moment 1" loading="lazy" />
 </div>
 ```
 

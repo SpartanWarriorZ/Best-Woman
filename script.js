@@ -9,6 +9,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo(0, 0);
 
+    // Bilder asynchron dekodieren → kein Blockieren des Hauptthreads
+    document.querySelectorAll("img").forEach((img) => {
+        if (!img.hasAttribute("decoding")) img.decoding = "async";
+    });
+
     /* ---------- Lenis: sanftes Scrollen ---------- */
     // Sorgt für ein weiches, träges Scroll-Gefühl (Desktop & Maus).
     // Auf Touch-Geräten bleibt das native Scrollen aktiv (bestes Mobil-Feeling).
@@ -55,12 +60,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (intro) document.body.classList.add("intro-active");
 
+    // Layout-Werte cachen: vermeidet erzwungene Reflows (offsetHeight/innerHeight)
+    // bei jedem Scroll-Frame. Neu berechnet nur bei Resize/Load.
+    let cachedVh = window.innerHeight;
+    let cachedPinRange = intro ? intro.offsetHeight - cachedVh : 0;
+    const recalcLayout = () => {
+        cachedVh = window.innerHeight;
+        if (intro) cachedPinRange = intro.offsetHeight - cachedVh;
+    };
+
     const updateIntro = () => {
         if (!intro) return;
         const y = lenis ? lenis.scroll : window.scrollY;
-        const vh = window.innerHeight;
+        const vh = cachedVh;
         // Phase 1 (Text): solange die Bühne oben „klebt"
-        const pinRange = intro.offsetHeight - vh;
+        const pinRange = cachedPinRange;
         const progress = pinRange > 0 ? Math.min(1, Math.max(0, y / pinRange)) : 1;
 
         if (introBar) introBar.style.width = (progress * 100).toFixed(1) + "%";
@@ -81,9 +95,21 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     /* ---------- Navigation: Scroll-Effekt + Intro-Update ---------- */
+    let lastNavY = 0;
     const onScroll = () => {
         const y = lenis ? lenis.scroll : window.scrollY;
         nav.classList.toggle("scrolled", y > 40);
+
+        // Navi beim Runterscrollen verstecken, beim Hochscrollen zeigen.
+        // Oben (y < 120), im Intro oder bei offenem Menü immer sichtbar lassen.
+        if (y < 120 || document.body.classList.contains("menu-open")) {
+            nav.classList.remove("nav-hidden");
+        } else if (!document.body.classList.contains("intro-active")) {
+            if (y > lastNavY + 4) nav.classList.add("nav-hidden");
+            else if (y < lastNavY - 4) nav.classList.remove("nav-hidden");
+        }
+        lastNavY = y;
+
         updateIntro();
     };
     onScroll();
@@ -92,11 +118,15 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
         window.addEventListener("scroll", onScroll, { passive: true });
     }
-    window.addEventListener("resize", updateIntro);
+    window.addEventListener("resize", () => {
+        recalcLayout();
+        updateIntro();
+    }, { passive: true });
     // Nach vollständigem Laden sicher oben starten (manche Browser stellen die Position wieder her)
     window.addEventListener("load", () => {
         if (lenis) lenis.scrollTo(0, { immediate: true });
         else window.scrollTo(0, 0);
+        recalcLayout();
         updateIntro();
     });
 
@@ -106,11 +136,13 @@ document.addEventListener("DOMContentLoaded", () => {
     navToggle.addEventListener("click", () => {
         const open = navLinks.classList.toggle("open");
         navToggle.classList.toggle("open", open);
+        document.body.classList.toggle("menu-open", open);
     });
     navLinks.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => {
             navLinks.classList.remove("open");
             navToggle.classList.remove("open");
+            document.body.classList.remove("menu-open");
         });
     });
 
@@ -246,6 +278,73 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    /* ---------- Gründe: Flip-Karten zum Aufdecken ---------- */
+    document.querySelectorAll(".reason-inner").forEach((inner) => {
+        const card = inner.closest(".reason-card");
+        if (!card) return;
+        const toggle = () => {
+            const flipped = card.classList.toggle("flipped");
+            inner.setAttribute("aria-pressed", flipped ? "true" : "false");
+        };
+        inner.addEventListener("click", toggle);
+        inner.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggle();
+            }
+        });
+    });
+
+    /* ---------- Liebes-Skala (1–10) ---------- */
+    const scaleRange = document.getElementById("scaleRange");
+    const scaleValue = document.getElementById("scaleValue");
+    const scaleConfirm = document.getElementById("scaleConfirm");
+    const scaleResult = document.getElementById("scaleResult");
+
+    if (scaleRange) {
+        const min = +scaleRange.min || 1;
+        const max = +scaleRange.max || 10;
+        const updateScale = () => {
+            const v = +scaleRange.value;
+            const pct = ((v - min) / (max - min)) * 100;
+            scaleRange.style.setProperty("--fill", pct + "%");
+            if (scaleValue) {
+                scaleValue.textContent = v;
+                scaleValue.style.transform = "scale(1.18)";
+                setTimeout(() => { scaleValue.style.transform = ""; }, 170);
+            }
+        };
+        scaleRange.addEventListener("input", updateScale);
+        updateScale();
+
+        if (scaleConfirm && scaleResult) {
+            const tooLittle = [
+                "Immer noch zu wenig… Kochanie 😏",
+                "Co to kurde zu wenig diese 💕",
+                "Viel zu wenig – geht da nicht mehr? 😄",
+                "Auch das ist mir viel zu wenig ♥",
+            ];
+            let confirmCount = 0;
+            scaleConfirm.addEventListener("click", () => {
+                const v = +scaleRange.value;
+                let msg;
+                if (v === min) {
+                    msg = "Eine 1?! Willst du dich etwa als dein Geburtstagsgeschenk eine befreiung, oder was? 😳💔";
+                } else if (v < max) {
+                    msg = "Nur eine " + v + "? Das ist viel zu wenig… 😏";
+                } else {
+                    msg = tooLittle[confirmCount % tooLittle.length];
+                    confirmCount++;
+                }
+                scaleResult.textContent = msg;
+                // Übergang neu starten, damit der Text bei jedem Klick einblendet
+                scaleResult.classList.remove("show");
+                void scaleResult.offsetWidth;
+                scaleResult.classList.add("show");
+            });
+        }
+    }
+
     /* ---------- Video-Botschaft: Zoom-Lightbox mit Ton ---------- */
     const playTrigger = document.getElementById("playTrigger");
     const lightbox = document.getElementById("videoLightbox");
@@ -271,8 +370,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!anchor) return Infinity;
         const cur = lenis ? lenis.scroll : window.scrollY;
         const absTop = anchor.getBoundingClientRect().top + cur;
-        // Stopp so, dass der Button etwa mittig im Bild sitzt und gut sichtbar ist
-        return Math.max(0, absTop - window.innerHeight * 0.55);
+        // Noch später sperren: man darf deutlich weiter scrollen,
+        // bis der Button im oberen Bilddrittel sitzt (~25 % der Höhe)
+        return Math.max(0, absTop - cachedVh * 0.25);
     };
 
     const enforceLock = () => {
@@ -353,6 +453,131 @@ document.addEventListener("DOMContentLoaded", () => {
         if (e.key === "Escape" && lightbox && lightbox.classList.contains("open")) closeVideo();
     });
     if (video) video.addEventListener("ended", closeVideo);
+
+    /* ---------- Galerie-Lightbox / Diashow ---------- */
+    const galleryLightbox = document.getElementById("galleryLightbox");
+    const galleryImg = document.getElementById("galleryImg");
+    const galleryClose = document.getElementById("galleryClose");
+    const galleryPrev = document.getElementById("galleryPrev");
+    const galleryNext = document.getElementById("galleryNext");
+    const galleryCounter = document.getElementById("galleryCounter");
+    const galleryImgs = Array.from(document.querySelectorAll("#gallery img"));
+    let galIndex = 0;
+    let galAuto = null;
+
+    const showGalImg = (i) => {
+        if (!galleryImgs.length) return;
+        galIndex = (i + galleryImgs.length) % galleryImgs.length;
+        const src = galleryImgs[galIndex];
+        galleryImg.src = src.currentSrc || src.src;
+        galleryImg.alt = src.alt || "";
+        if (galleryCounter) galleryCounter.textContent = galIndex + 1 + " / " + galleryImgs.length;
+    };
+    const startGalAuto = () => { galAuto = setInterval(() => showGalImg(galIndex + 1), 3800); };
+    const stopGalAuto = () => { clearInterval(galAuto); };
+    const restartGalAuto = () => { stopGalAuto(); startGalAuto(); };
+
+    const openGallery = (i) => {
+        if (!galleryLightbox) return;
+        showGalImg(i);
+        galleryLightbox.classList.add("open");
+        galleryLightbox.setAttribute("aria-hidden", "false");
+        if (lenis) lenis.stop();
+        document.body.style.overflow = "hidden";
+        startGalAuto();
+    };
+    const closeGallery = () => {
+        if (!galleryLightbox) return;
+        galleryLightbox.classList.remove("open");
+        galleryLightbox.setAttribute("aria-hidden", "true");
+        if (lenis) lenis.start();
+        document.body.style.overflow = "";
+        stopGalAuto();
+    };
+    const galNext = () => { showGalImg(galIndex + 1); restartGalAuto(); };
+    const galPrev = () => { showGalImg(galIndex - 1); restartGalAuto(); };
+
+    galleryImgs.forEach((img, i) => {
+        const item = img.closest(".gallery-item") || img;
+        item.style.cursor = "pointer";
+        item.addEventListener("click", () => openGallery(i));
+    });
+    if (galleryClose) galleryClose.addEventListener("click", closeGallery);
+    if (galleryNext) galleryNext.addEventListener("click", galNext);
+    if (galleryPrev) galleryPrev.addEventListener("click", galPrev);
+    if (galleryImg) galleryImg.addEventListener("click", galNext);
+    if (galleryLightbox) {
+        galleryLightbox.addEventListener("click", (e) => {
+            if (e.target === galleryLightbox) closeGallery();
+        });
+        // Wisch-Geste fürs Handy
+        let gsx = 0;
+        galleryLightbox.addEventListener("touchstart", (e) => (gsx = e.touches[0].clientX), { passive: true });
+        galleryLightbox.addEventListener("touchend", (e) => {
+            const diff = e.changedTouches[0].clientX - gsx;
+            if (diff > 50) galPrev();
+            else if (diff < -50) galNext();
+        }, { passive: true });
+    }
+    document.addEventListener("keydown", (e) => {
+        if (!galleryLightbox || !galleryLightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeGallery();
+        else if (e.key === "ArrowRight") galNext();
+        else if (e.key === "ArrowLeft") galPrev();
+    });
+
+    /* ---------- Calendly-Lightbox („Ruf deinen Retter!") ---------- */
+    const callBadge = document.getElementById("callBadge");
+    const calLightbox = document.getElementById("calendlyLightbox");
+    const calClose = document.getElementById("calendlyClose");
+    const calInline = document.getElementById("calendlyInline");
+    // Kalender in den Webseiten-Farben (Rosa-Töne)
+    const CAL_URL =
+        "https://calendly.com/leonidas-pyka/30min" +
+        "?hide_gdpr_banner=1" +
+        "&background_color=fff0f6" +
+        "&text_color=531246" +
+        "&primary_color=eb2f96";
+    let calInited = false;
+
+    const ensureCalendly = (cb, tries) => {
+        tries = tries || 0;
+        if (window.Calendly && Calendly.initInlineWidget) cb();
+        else if (tries < 50) setTimeout(() => ensureCalendly(cb, tries + 1), 200);
+    };
+
+    const openCalendly = () => {
+        if (!calLightbox) return;
+        ensureCalendly(() => {
+            if (!calInited) {
+                Calendly.initInlineWidget({ url: CAL_URL, parentElement: calInline });
+                calInited = true;
+            }
+        });
+        calLightbox.classList.add("open");
+        calLightbox.setAttribute("aria-hidden", "false");
+        if (lenis) lenis.stop();
+        document.body.style.overflow = "hidden";
+    };
+
+    const closeCalendly = () => {
+        if (!calLightbox) return;
+        calLightbox.classList.remove("open");
+        calLightbox.setAttribute("aria-hidden", "true");
+        if (lenis) lenis.start();
+        document.body.style.overflow = "";
+    };
+
+    if (callBadge) callBadge.addEventListener("click", openCalendly);
+    if (calClose) calClose.addEventListener("click", closeCalendly);
+    if (calLightbox) {
+        calLightbox.addEventListener("click", (e) => {
+            if (e.target === calLightbox) closeCalendly();
+        });
+    }
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && calLightbox && calLightbox.classList.contains("open")) closeCalendly();
+    });
 
     /* ---------- Sanfter Parallax fürs Hero-Karussell ---------- */
     const carousel = document.getElementById("carousel");
