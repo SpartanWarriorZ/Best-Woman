@@ -195,6 +195,25 @@ img { max-width: 100%; display: block; }
     color: var(--pink-600);
 }
 
+/* Geburtstagskuchen unter den Intro-Zeilen */
+.intro-cake {
+    margin-top: clamp(8px, 2.5vh, 22px);
+    opacity: 0;
+    transition: opacity 0.9s var(--ease);
+}
+.intro-cake.show { opacity: 1; }
+.intro-cake span {
+    display: inline-block;
+    font-size: clamp(3.4rem, 15vw, 6.5rem);
+    line-height: 1;
+    filter: drop-shadow(0 14px 28px rgba(196, 29, 127, 0.35));
+    animation: cakeBob 3.2s ease-in-out infinite;
+}
+@keyframes cakeBob {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+}
+
 /* Scroll-Hinweis */
 .intro-cue {
     position: absolute;
@@ -1338,6 +1357,7 @@ body.menu-open .call-badge {
     .flame,
     .intro-heart,
     .intro-greeting,
+    .intro-cake span,
     .nav-logo span,
     .scroll-cue span,
     .intro-cue-arrow::after,

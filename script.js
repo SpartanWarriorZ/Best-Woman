@@ -54,6 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const intro = document.getElementById("intro");
     const introLines = Array.from(document.querySelectorAll(".intro-line"));
     const introCue = document.getElementById("introCue");
+    const introCake = document.getElementById("introCake");
     const introBar = document.getElementById("introBar");
     const introThresholds = [0.18, 0.46, 0.74];
     let introRevealed = false;
@@ -82,6 +83,9 @@ document.addEventListener("DOMContentLoaded", () => {
         introLines.forEach((line, i) => {
             line.classList.toggle("show", progress >= introThresholds[i]);
         });
+
+        // Kuchen erscheint, sobald die letzte Zeile sichtbar ist
+        if (introCake) introCake.classList.toggle("show", progress >= introThresholds[2]);
 
         if (introCue) introCue.classList.toggle("hidden", progress > 0.05);
 
